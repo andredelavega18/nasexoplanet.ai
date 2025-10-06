@@ -1,0 +1,15 @@
+[Unit]
+Description=NasExoPlanet.ai Flask (Gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/nasexoplanet
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/nasexoplanet/.venv/bin/gunicorn -c gunicorn_config.py wsgi:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

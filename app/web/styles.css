@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root{
+  /* Paleta basada en tu mockup */
+  --bg: #170b16;            /* fondo muy oscuro */
+  --panel: #b8ac9d;         /* beige */
+  --panel-deep: #a69a8c;    /* borde/beige profundo */
+  --paper: #cfc3b4;         /* papel interno */
+  --bubble: #e79b47;        /* naranja */
+  --bubble-txt: #2b1d12;    /* texto sobre naranja */
+  --txt: #f7eee4;           /* texto general */
+  --muted: #e6c9a0;         /* detalle */
+  --brand: #f0b252;         /* acento título */
+  --shadow: rgba(0,0,0,.38);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--txt);
+  font:16px/1.5 "Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  overflow-x:hidden;
+}
+
+/* Fondo estrellado sutil */
+.sky{
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(1200px 800px at 80% -10%, #231733 0%, transparent 60%),
+    radial-gradient(1000px 600px at -10% 20%, #1b1230 0%, transparent 60%),
+    var(--bg);
+}
+.sky::after{
+  content:""; position:absolute; inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 30%, rgba(255,255,255,.22) 50%, transparent 50%),
+    radial-gradient(1px 1px     at 62% 12%, rgba(255,255,255,.16) 50%, transparent 50%),
+    radial-gradient(2px 2px     at 80% 70%, rgba(255,255,255,.18) 50%, transparent 50%);
+  animation: twinkle 6s linear infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.75}50%{opacity:.45}}
+
+.wrap{max-width:1200px; margin:26px auto; padding:0 18px}
+
+/* Header */
+.brand-hero{text-align:center; margin-bottom:22px}
+.brand-hero h1{
+  margin:0 0 10px 0; font-size:48px; line-height:1.15; letter-spacing:.4px;
+}
+.brand-hero h1 span{ color:var(--brand); font-weight:700 }
+.brand-hero h1 strong{ color:#fff; text-shadow: 0 8px 26px rgba(0,0,0,.35) }
+.hero-status{
+  display:inline-block; padding:12px 22px; border-radius:999px;
+  background:#24172a; color:var(--muted); border:1px solid #3c2a40;
+  box-shadow: 0 14px 28px rgba(0,0,0,.25);
+}
+
+/* Panel principal */
+.board{
+  position:relative; min-height:560px; padding:28px;
+  background:var(--panel);
+  border:6px solid var(--panel-deep);
+  border-radius:36px;
+  box-shadow: 0 30px 70px var(--shadow), inset 0 10px 22px rgba(255,255,255,.12);
+}
+
+/* Logos grandes de esquina */
+.badge{
+  position:absolute; width:132px; height:132px; object-fit:cover;
+  border-radius:999px; background:#00000022; box-shadow:0 22px 36px var(--shadow);
+}
+.badge-left{  left:-10px; top:145px }
+.badge-right{ right:-10px; top:-22px }
+
+/* Área de conversación “papel” */
+.chatbox{
+  height:380px; overflow-y:auto; overflow-x:hidden;
+  border-radius:26px; padding:18px 16px;
+  background: linear-gradient(180deg, var(--paper), #c8bcad);
+  box-shadow: inset 0 12px 22px rgba(0,0,0,.12), inset 0 -6px 16px rgba(0,0,0,.08);
+  margin-bottom:18px;
+  overscroll-behavior: contain;
+}
+
+/* Scrollbar bonito */
+.chatbox::-webkit-scrollbar{ width:10px }
+.chatbox::-webkit-scrollbar-thumb{ background:#b19f8c; border-radius:10px }
+.chatbox::-webkit-scrollbar-track{ background:#d9cfc4 }
+
+/* ===== Burbujas tipo “barra” con logos montados ===== */
+.msg{
+  position:relative;
+  width: min(980px, calc(100% - 240px)); /* barra centrada sin provocar scroll */
+  margin: 14px auto;
+  padding: 16px 28px;
+  background: linear-gradient(180deg, #eca450, #e59841);
+  color: var(--bubble-txt);
+  border-radius: 38px;
+  font-weight:700; letter-spacing:.2px;
+  box-shadow: inset 0 -2px 0 #d48c3b, 0 16px 28px rgba(0,0,0,.22);
+  transform: translateY(8px); opacity: 0;  /* animación de entrada */
+  animation: rise .35s ease-out forwards;
+}
+@keyframes rise{to{transform: translateY(0); opacity:1}}
+
+.msg.me{  text-align:left }
+.msg.bot{ text-align:left }
+
+/* Logo montado y centrado en el borde */
+.msg .bubble-logo{
+  position:absolute; width:78px; height:78px; border-radius:50%;
+  border:6px solid #fff; background:#fff; object-fit:cover;
+  top:50%; transform: translateY(-50%);
+  box-shadow: 0 18px 28px rgba(0,0,0,.26);
+}
+.msg.me  .bubble-logo{ right:-39px } /* NASA a la derecha */
+.msg.bot .bubble-logo{ left:-39px }  /* NasExoPlanet a la izquierda */
+
+/* Composer */
+.composer{
+  display:flex; gap:14px; align-items:center;
+  background:#24172a; border:2px solid #3f2c3f; color:var(--txt);
+  border-radius:44px; padding:18px 20px;
+  box-shadow: 0 16px 28px rgba(0,0,0,.28), inset 0 6px 10px rgba(255,255,255,.04);
+}
+textarea{
+  flex:1; border:none; outline:none; background:transparent; color:var(--txt);
+  resize:vertical; min-height:48px; max-height:160px; font:16px/1.6 "Poppins", sans-serif
+}
+.send{
+  position:relative; border:none; cursor:pointer;
+  padding:12px 22px; border-radius:22px;
+  background: radial-gradient(120% 120% at 30% 20%, #ffd39b 0%, #f0b252 50%, #e39a44 100%);
+  color:#2b1d12; font-weight:800; letter-spacing:.2px;
+  box-shadow: 0 16px 28px rgba(0,0,0,.26);
+  transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+}
+.send:hover{ filter:brightness(1.06) }
+.send:active{ transform: translateY(1px); box-shadow: 0 10px 18px rgba(0,0,0,.26) }
+
+.typing{margin-top:10px; color:#4b364e; display:flex; gap:6px; align-items:center; justify-content:center}
+.typing .dot{
+  width:8px; height:8px; border-radius:999px; background:#ffcd8b; opacity:.6;
+  animation: bounce 1.2s infinite ease-in-out
+}
+.typing .dot:nth-child(2){ animation-delay:.15s }
+.typing .dot:nth-child(3){ animation-delay:.3s }
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* Footer */
+.foot{text-align:center; margin:20px 0 6px; color:var(--muted)}
+
+/* Animaciones discretas si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce){
+  .msg{ animation:none; opacity:1; transform:none }
+  .typing .dot{ animation:none }
+}
